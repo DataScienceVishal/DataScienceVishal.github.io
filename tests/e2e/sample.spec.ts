@@ -108,7 +108,7 @@ test("the map carries the sample's notes from Bram's statement until the result"
   await expect(island.getByText("Bram: here, alone, tick 2.")).toHaveCount(0);
 });
 
-test("the vote is drawn as lines, holders ringed, solid when they used the proof", async ({ page }) => {
+test("the vote is drawn as lines, holders ringed, solid when they voted for the wrecker", async ({ page }) => {
   await watchSample(page);
   await expect(page.getByText("Bram is sent ashore").first()).toBeVisible({ timeout: 15_000 });
   const lines = page.locator("[data-vote-lines]");
@@ -144,11 +144,11 @@ test("proofUsed counts each holder once per meeting, and nothing when nobody hol
   expect(counts).toEqual([{ held: 2, used: 1 }, { held: 0, used: 0 }]);
 });
 
-test("the vote and the end screen show the proof used this game", async ({ page }) => {
+test("the vote and the end screen show how many holders voted for the wrecker", async ({ page }) => {
   await watchSample(page);
-  await expect(page.getByText("Proof used this game: 2 of 3")).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByText("Held proof and voted for the wrecker: 2 of 3")).toBeVisible({ timeout: 15_000 });
   await expect(page.getByText("The keepers win")).toBeVisible({ timeout: 15_000 });
-  await expect(page.getByText("Proof used this game: 2 of 3")).toBeVisible();
+  await expect(page.getByText("Held proof and voted for the wrecker: 2 of 3")).toBeVisible();
 });
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];

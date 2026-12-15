@@ -106,12 +106,16 @@ function ClaimLine({ claim, trail }: { claim: Claim; trail: Trail }) {
   );
 }
 
-/** "Proof used this game: 2 of 3", across the game's meetings so far. Hidden until someone has held proof. */
+/**
+ * "Held proof and voted for the wrecker: 2 of 3", across the game's meetings so
+ * far. It counts votes, not reasons: a holder may vote for the wrecker without
+ * citing the lie. Hidden until someone has held proof.
+ */
 function ProofLine({ proof }: { proof: LiveView["proof"] }) {
   if (!proof.held) return null;
   return (
     <p className="t-small mt-3 text-ink-soft">
-      Proof used this game:{" "}
+      Held proof and voted for the wrecker:{" "}
       <span className="tabular text-margin">
         {proof.used} of {proof.held}
       </span>

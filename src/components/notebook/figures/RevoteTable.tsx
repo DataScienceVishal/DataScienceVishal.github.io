@@ -1,12 +1,13 @@
 import { DEADPAN } from "../../../data/figures";
 
 /**
- * The pilot's twelve re-voted meetings, three ways. Every meeting is voted by
- * the LLM players as recorded, then again by rule-based detectives and by
- * random voters given the same views, with the wrecker's own vote kept. Each
- * count sits on a 0 to 12 track of meetings, so the six marks share one scale.
- * All six are measured, so all six marks are red; which table a mark belongs
- * to is carried by its row label, never by its colour.
+ * The pilot's twelve re-voted meetings, five ways. Every meeting is voted by
+ * the LLM players as recorded, then again by rule-based detectives, by the
+ * scripted keepers' rule with and without the caller's suspect, and by random
+ * voters given the same views, with the wrecker's own vote kept. Each count
+ * sits on a 0 to 12 track of meetings, so every mark shares one scale. All are
+ * measured, so every mark is red; which table a mark belongs to is carried by
+ * its row label, never by its colour.
  */
 const OF = DEADPAN.revoted;
 const COLUMNS = [
@@ -87,9 +88,12 @@ export function RevoteTable() {
         </tbody>
       </table>
       <figcaption className="t-small mt-4 max-w-[30em] text-pencil">
-        The {OF} pilot meetings that kept their recorded turns, each voted three ways
-        on the same evidence. The wrecker&apos;s own vote is kept in all three. Random
-        voters are their exact expectation, so they land between whole meetings.
+        The {OF} pilot meetings that kept their recorded turns, each voted five ways
+        on the same evidence. The wrecker&apos;s own vote is kept in all five. The
+        scripted rule votes for a player it saw in the body&apos;s room in the last
+        three ticks, else for the caller&apos;s suspect; on its own sightings alone it
+        never sent the wrecker ashore. Random voters are their exact expectation, so
+        they land between whole meetings.
       </figcaption>
     </figure>
   );

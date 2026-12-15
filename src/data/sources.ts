@@ -103,7 +103,8 @@ export const SOURCES: Record<SourceId, Source> = {
       `voted for the wrecker ${DEADPAN.holdersForWrecker} times in ${DEADPAN.holders}`,
       `${DEADPAN.besideHolders.forWrecker} times in ${DEADPAN.besideHolders.voters}`,
       `${DEADPAN.noDisproof.forWrecker} times in ${DEADPAN.noDisproof.voters}`,
-      `(${DEADPAN.llmWithoutDisproof} of 7)`,
+      `the LLM players and the rule each sent the wrecker ashore ${DEADPAN.llmWithoutDisproof} times`,
+      `left to its own sightings, the same rule sends the wrecker ashore in none of the ${DEADPAN.revoted}`,
       // Whole rows: a lone "| 2 |" would also match another row's cell.
       ...DEADPAN.tables.map(
         (t) => `| ${t.readme} | ${t.wrecker} | ${t.withDisproof} | ${t.withoutDisproof} | ${t.keeper} |`,

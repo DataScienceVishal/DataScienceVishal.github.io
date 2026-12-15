@@ -93,7 +93,7 @@ export const ENTRIES: Entry[] = [
     id: "find-the-wrecker",
     name: "find-the-wrecker",
     started: { iso: "2026-11-20", label: "20 Nov 2026" },
-    claim: `In ${DEADPAN.revoted} pilot meetings, LLM players sent the wrecker ashore ${DEADPAN.tables[0].wrecker} times, ${DEADPAN.llmWithoutDisproof} of them in meetings where no keeper could prove a lie.`,
+    claim: `In ${DEADPAN.revoted} pilot meetings, LLM players sent the wrecker ashore ${DEADPAN.tables[0].wrecker} times, and a scripted rule that reads no claim ${DEADPAN.tables[2].wrecker} times on the same views, by backing whoever called the meeting.`,
     fields: [
       {
         term: "Built",
@@ -102,7 +102,7 @@ export const ENTRIES: Entry[] = [
       },
       {
         term: "Measured, in an 11-game pilot",
-        detail: `Every claim was checked against the simulator's record. Keepers made no false-place or invented-sighting claims in ${DEADPAN.keeperClaims}. In ${DEADPAN.knowable} of ${DEADPAN.meetings} meetings a keeper's own sightings disproved something the wrecker said. Keepers holding such a disproof voted for the wrecker ${DEADPAN.holdersForWrecker} times in ${DEADPAN.holders}, the other keepers in those meetings ${DEADPAN.besideHolders.forWrecker} times in ${DEADPAN.besideHolders.voters}, and keepers in the 7 re-voted meetings where nobody held a disproof ${DEADPAN.noDisproof.forWrecker} times in ${DEADPAN.noDisproof.voters}. All ${DEADPAN.games} games cost ${DEADPAN.usd} USD.`,
+        detail: `Every claim was checked against the simulator's record. Keepers made no false-place or invented-sighting claims in ${DEADPAN.keeperClaims}. In ${DEADPAN.knowable} of ${DEADPAN.meetings} meetings a keeper's own sightings disproved something the wrecker said. Keepers holding such a disproof voted for the wrecker ${DEADPAN.holdersForWrecker} times in ${DEADPAN.holders}, the other keepers in those meetings ${DEADPAN.besideHolders.forWrecker} times in ${DEADPAN.besideHolders.voters}, and keepers in the 7 re-voted meetings where nobody held a disproof ${DEADPAN.noDisproof.forWrecker} times in ${DEADPAN.noDisproof.voters}. In those 7 meetings the LLM players sent the wrecker ashore ${DEADPAN.tables[0].withoutDisproof} times and the scripted rule ${DEADPAN.tables[2].withoutDisproof}. Left to its own sightings, the rule sent the wrecker ashore in ${DEADPAN.tables[3].wrecker} of the ${DEADPAN.revoted}, so its ${DEADPAN.tables[2].wrecker} came from the caller's accusation, itself a gpt-5-mini statement. All ${DEADPAN.games} games cost ${DEADPAN.usd} USD.`,
         mark: `voted for the wrecker ${DEADPAN.holdersForWrecker} times in ${DEADPAN.holders}`,
       },
       {
@@ -118,7 +118,7 @@ export const ENTRIES: Entry[] = [
       summary: "How a meeting is re-voted, and what each player can see",
       paragraphs: [
         "Every prompt is built from what that seat saw and what was said in public, nothing else. A test swaps which player is the wrecker, changes nothing else, and checks that every keeper's prompt stays identical, character for character.",
-        "Each keeper's recorded view of a meeting is handed again to a rule-based detective and to random voters, with the wrecker's own vote kept. The detective votes only on what it holds: a strike it saw, a claim its own sightings disprove, and who was last seen with the victim. In the pilot's 9 seats with a disproof it voted for the wrecker every time, which makes it a ceiling for using the evidence rather than a rival player.",
+        "Each keeper's recorded view of a meeting is handed again to a rule-based detective, to the scripted keepers' rule and to random voters, with the wrecker's own vote kept. The scripted rule reads no claim: it votes for a player it saw in the body's room in the last three ticks, else for the player the meeting's caller accused, and run without that fallback it never sent the wrecker ashore. The detective votes only on what it holds: a strike it saw, a claim its own sightings disprove, and who was last seen with the victim. In the pilot's 9 seats with a disproof it voted for the wrecker every time, which makes it a ceiling for using the evidence rather than a rival player.",
         "Movement is scripted because letting the model choose every step would be about 120 calls a game before any meeting. Only meeting speech and votes use it, which also means every table reaches a meeting with the same sightings.",
       ],
       command: "uv run evaluate",

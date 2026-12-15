@@ -63,21 +63,22 @@ export const LESION = {
 } as const;
 
 /**
- * The live twin's /api/ready, its repository description, and the latest CI
- * run on main (276 backend tests, 114 frontend). Read 2026-10-12.
+ * The live twin's /api/ready, read 2026-12-15 for the document count, and its
+ * repository description and the latest CI run on main (276 backend tests,
+ * 114 frontend), read 2026-10-12.
  */
 export const TWIN = {
-  documents: 89,
+  documents: 91,
   tests: 390,
   backendTests: 276,
   frontendTests: 114,
-  readOn: "12 Oct 2026",
+  readOn: "15 Dec 2026",
 } as const;
 
 /**
  * Find the Wrecker's 11-game pilot, as the find-the-wrecker README states it,
- * read 2026-11-22: "The pilot" section and its re-vote table, after the
- * checker fix in deadpan 814ea9a. Pilot games, not results.
+ * read 2026-12-15 at 5546a47: "The pilot" section and its re-vote table.
+ * Pilot games, not results. entries.ts reads the table's rows by position.
  */
 export const DEADPAN = {
   games: 11,
@@ -102,6 +103,8 @@ export const DEADPAN = {
     // whole row rather than single cells that other rows share.
     { name: "LLM players", readme: "The LLM players, as recorded", detail: "as recorded", wrecker: 7, withDisproof: 2, withoutDisproof: 5, keeper: 3 },
     { name: "Rule-based detective", readme: "A rule-based detective", detail: "a ceiling for using proof", wrecker: 2, withDisproof: 1, withoutDisproof: 1, keeper: 0 },
+    { name: "Scripted rule", readme: "The scripted keepers' rule", detail: "own sightings, else the caller's suspect", wrecker: 6, withDisproof: 1, withoutDisproof: 5, keeper: 2 },
+    { name: "Same rule, no caller", readme: "The same rule left to its own sightings", detail: "own sightings, else skip", wrecker: 0, withDisproof: 0, withoutDisproof: 0, keeper: 1 },
     { name: "Random voters", readme: "Random voters, exact expectation", detail: "exact expectation", wrecker: 1.3, withDisproof: 0.5, withoutDisproof: 0.8, keeper: 5.3 },
   ],
 } as const;
