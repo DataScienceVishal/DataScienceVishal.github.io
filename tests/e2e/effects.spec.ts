@@ -79,9 +79,19 @@ test.describe("with motion allowed", () => {
   test.use({ reducedMotion: "no-preference" });
 
   test("the effects leave alone whatever is already on screen", async ({ page }) => {
-    // Tall enough that the first highlight is in the first view. The twin's entry
-    // comes first and highlights nothing, so the first one is in Find the Wrecker's.
-    await page.setViewportSize({ width: 1440, height: 3600 });
+    // The window must be tall enough for the first highlight to be in the first
+    // view. The twin's entry comes first and highlights nothing, so the first one
+    // is in Find the Wrecker's, below its figure. Nothing on the page is sized by
+    // the window's height, so the highlight's place is measured and the window cut
+    // to fit: a fixed 3600 px stopped holding it once that entry grew.
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    const below = await page
+      .locator("mark.hl")
+      .first()
+      .evaluate((mark) => mark.getBoundingClientRect().bottom + window.scrollY);
+    await page.setViewportSize({ width: 1440, height: Math.ceil(below) + 200 });
     // A mark already on screen keeps travelling with the reader's scroll on its
     // CSS timeline, before the effects start and after, so where it sits depends
     // on how far down the figure is, not on the effects. Every other part must match.
